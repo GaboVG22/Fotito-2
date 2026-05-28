@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor de Mantel Inteligente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Editor de Mantel Inteligente</h1>
+      <p>Elimina un mantel mediante polígono, reconstruye visualmente la mesa y aplica un nuevo material adaptado al relieve.</p>
+    </div>
+    <div class="actions-header">
+      <button id="btnExport" class="primary">Exportar PNG</button>
+      <button id="btnReset" class="danger">Reiniciar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>1. Imágenes</h2>
+      <label class="filebox">
+        <span>Imagen de mesa con mantel</span>
+        <input id="imageInput" type="file" accept="image/*" />
+      </label>
+      <label class="filebox">
+        <span>Modelo / textura del nuevo mantel</span>
+        <input id="textureInput" type="file" accept="image/*" />
+      </label>
+
+      <h2>2. Selección del mantel</h2>
+      <div class="button-row">
+        <button id="btnUndo">Deshacer punto</button>
+        <button id="btnClose">Cerrar polígono</button>
+      </div>
+      <div class="button-row">
+        <button id="btnClearPoly">Limpiar selección</button>
+        <button id="btnInpaint" class="primary">Desaparecer mantel</button>
+      </div>
+      <p class="hint">Haz clic sobre la imagen para marcar los vértices del mantel. Cierra el polígono antes de eliminar o reemplazar.</p>
+
+      <h2>3. Nuevo material</h2>
+      <label>
+        Tipo de material
+        <select id="materialType">
+          <option value="fabric">Tela / mantel opaco</option>
+          <option value="glass">Vidrio transparente</option>
+          <option value="linen">Lino rugoso</option>
+          <option value="plastic">Vinilo / plástico</option>
+          <option value="custom">Usar imagen cargada sin preset</option>
+        </select>
+      </label>
+
+      <label>
+        Opacidad del nuevo mantel <output id="opacityOut">75%</output>
+        <input id="opacity" type="range" min="0" max="100" value="75" />
+      </label>
+      <label>
+        Escala de textura <output id="scaleOut">100%</output>
+        <input id="textureScale" type="range" min="25" max="300" value="100" />
+      </label>
+      <label>
+        Adaptación al relieve de mesa <output id="reliefOut">45%</output>
+        <input id="relief" type="range" min="0" max="100" value="45" />
+      </label>
+      <label>
+        Suavizado de borde <output id="featherOut">12 px</output>
+        <input id="feather" type="range" min="0" max="60" value="12" />
+      </label>
+      <label>
+        Brillo del material <output id="brightnessOut">100%</output>
+        <input id="brightness" type="range" min="60" max="150" value="100" />
+      </label>
+
+      <div class="button-row">
+        <button id="btnApply" class="primary">Aplicar nuevo mantel</button>
+        <button id="btnTogglePoly">Ocultar/mostrar polígono</button>
+      </div>
+
+      <h2>4. Ajuste fino</h2>
+      <label>
+        Intensidad del relleno mesa <output id="fillOut">70%</output>
+        <input id="fillStrength" type="range" min="20" max="100" value="70" />
+      </label>
+      <label>
+        Iteraciones de reconstrucción <output id="iterOut">80</output>
+        <input id="iterations" type="range" min="20" max="180" value="80" />
+      </label>
+      <div class="button-row">
+        <button id="btnRestore">Volver a original</button>
+        <button id="btnUseInpaint">Usar mesa reconstruida</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="canvas-card main-card">
+        <div class="card-title">
+          <strong>Ventana principal</strong>
+          <span id="status">Carga una imagen para comenzar.</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="mainCanvas"></canvas>
+        </div>
+      </div>
+
+      <aside class="side-preview">
+        <div class="canvas-card">
+          <div class="card-title"><strong>Modelo de mantel</strong><span>Textura / material</span></div>
+          <div class="preview-wrap"><canvas id="textureCanvas"></canvas></div>
+        </div>
+        <div class="canvas-card">
+          <div class="card-title"><strong>Resultado del relleno</strong><span>Mesa sin mantel</span></div>
+          <div class="preview-wrap"><canvas id="inpaintCanvas"></canvas></div>
+        </div>
+        <div class="guide">
+          <h3>Uso recomendado</h3>
+          <ol>
+            <li>Carga la foto de la mesa.</li>
+            <li>Marca el contorno real del mantel con un polígono.</li>
+            <li>Presiona <b>Desaparecer mantel</b>.</li>
+            <li>Carga una textura o elige un preset.</li>
+            <li>Ajusta opacidad, relieve, escala y borde.</li>
+            <li>Exporta el resultado final.</li>
+          </ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
